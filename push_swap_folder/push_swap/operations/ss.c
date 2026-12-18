@@ -1,7 +1,7 @@
 #include "../../push_swap.h"
 
-void	ss(t_stack *stack_a, t_stack *stack_b)
+void	ss(t_data *data)
 {
-	sa(stack_a);
-	sb(stack_b);
+	sa(data);
+	sb(data);
 }

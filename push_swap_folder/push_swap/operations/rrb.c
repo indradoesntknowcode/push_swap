@@ -1,19 +1,19 @@
 #include "../../push_swap.h"
 
-void	rrb(t_stack **stack_b)
+void	rrb(t_data *data)
 {
 	t_stack *oldlast;
 	t_stack *last;
 
-	oldlast = *stack_b;
+	oldlast = data->b;
 	while(oldlast->next != NULL)
 		oldlast = oldlast->next;
-	last = *stack_b;
+	last = data->b;
 	while(last->next->next != NULL)
 		last = last->next;
 	
-	t_stack *tmp = *stack_b;
-	*stack_b = oldlast;
+	t_stack *tmp = data->b;
+	data->b = oldlast;
 	oldlast->next = tmp;
 	last->next = NULL;
 }

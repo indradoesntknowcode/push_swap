@@ -1,11 +1,13 @@
 #include "../../push_swap.h"
 
-void	pb(t_stack **stack_a, t_stack **stack_b)
+void	pb(t_data *data)
 {
-	if(!*stack_a)
+	t_stack *tmp;
+
+	tmp = data->a;
+	if(!tmp)
 		return ;
-	t_stack *tmp = *stack_a;
-	*stack_a = tmp->next;
-	tmp->next = *stack_b;
-	*stack_b = tmp;
+	data->a = tmp->next;
+	tmp->next = data->b;
+	data->b = tmp;
 }

@@ -1,12 +1,12 @@
 #include "../../push_swap.h"
 
-void	sb(t_stack *stack_b)
+void	sb(t_data *data)
 {
-	if(stack_b->next != NULL)
+	if(data->a->next != NULL)
 	{
-		int tmp = stack_b->content;
-		stack_b->content = stack_b->next->content;
-		stack_b->next->content = tmp;
+		int tmp = data->a->content;
+		data->a->content = data->a->next->content;
+		data->a->next->content = tmp;
 	}
 }
 
