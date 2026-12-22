@@ -10,4 +10,6 @@ void	pa(t_data *data)
 	data->b = tmp->next;
 	tmp->next = data->a;
 	data->a = tmp;
+	data->bench.total_ops++;
+	ft_printf("pa\n");
 }

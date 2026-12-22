@@ -10,4 +10,6 @@ void	pb(t_data *data)
 	data->a = tmp->next;
 	tmp->next = data->b;
 	data->b = tmp;
+	data->bench.total_ops++;
+	ft_printf("pb\n");
 }

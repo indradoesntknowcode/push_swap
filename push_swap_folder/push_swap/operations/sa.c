@@ -8,6 +8,8 @@ void	sa(t_data *data)
 		data->a->content = data->a->next->content;
 		data->a->next->content = tmp;
 	}
+	data->bench.total_ops++;
+	ft_printf("sa\n");
 }
 
 // int main()

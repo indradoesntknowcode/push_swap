@@ -10,7 +10,7 @@ void binary_radix(t_data *data)
 
     while(iterations < max_bits)
     {
-        int i = stack_size(&data->a);
+        int i = size;
         while(i > 0)
         {
             int bit = (data->a->index >> iterations) & 1;

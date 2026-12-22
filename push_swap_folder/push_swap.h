@@ -28,24 +28,10 @@ typedef	struct s_data
 	t_bench		bench;
 }				t_data;
 
-typedef enum e_ops
-{
-	SA,
-	SB,
-	SS,
-	PA,
-	PB,
-	RA,
-	RB,
-	RR,
-	RRA,
-	RRB,
-	RRR
-}	t_ops;
-
 //////ALGORITHMS//////
 //////////////////////
 void selection(t_data *data);
+void bucket_sort(t_data *data);
 void binary_radix(t_data *data);
 
 //////OTHERSTUFF//////

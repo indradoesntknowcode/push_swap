@@ -13,4 +13,6 @@ void	ra(t_data *data)
 	data->a = tmp->next;
 	oldlast->next = tmp;
 	tmp->next = NULL;
+	data->bench.total_ops++;
+	ft_printf("ra\n");
 }

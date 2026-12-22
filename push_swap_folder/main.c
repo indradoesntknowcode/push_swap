@@ -3,41 +3,32 @@
 
 int main()
 {
-	int a = 5;
-	int b = 4;
-	int c = 9;
-	int d = 7;
-	t_stack *head = newnode(a);
-	t_stack *second = newnode(b);
-	t_stack *third = newnode(c);
-	t_stack *fourth = newnode(d);
+	int nums[] = {5, 4, 9, 7, 23, 1, 15, 42, 8, 30, 2, 17, 11, 56, 3, 28, 41};
+	int i = 0;
+	t_stack *head = NULL;
 	t_stack *stack_b = NULL;
+	t_stack *node;
 
-	// t_stack *stack_b = newnode(a);
-	// t_stack *second_b = newnode(b);
-	// t_stack *third_b = newnode(c);
-	// t_stack *fourth_b = newnode(d);
-	if(!head || !second || !third || !fourth)
-		return(1);
-	add_to_stackback(&head, second);
-	add_to_stackback(&head, third);
-	add_to_stackback(&head, fourth);
-	// add_to_stackback(&stack_b, second_b);
-	// add_to_stackback(&stack_b, third_b);
-	// add_to_stackback(&stack_b, fourth_b);
+	while (i < 17)
+	{
+		node = newnode(nums[i]);
+		if (!node)
+			return (1);
+		if (!head)
+			head = node;
+		else
+			add_to_stackback(&head, node);
+		i++;
+	}
 
 	t_data data;
 	ft_bzero(&data, sizeof(data));
 	data.a = head;
 	data.b = stack_b;
 
-	rank_stack(&head);
-	binary_radix(&data);
-	// ft_printf("stacksize: %d\n", stack_size(&head));
-
 	ft_printf("STACK A\n");
 	t_stack *tmp;
-	tmp = head;
+	tmp = data.a;
 	while(tmp)
 	{
 		ft_printf("nr: %d\n", tmp->content);
@@ -45,13 +36,35 @@ int main()
 	}
 
 	ft_printf("\nSTACK B\n");
-	tmp = stack_b;
+	tmp = data.b;
 	while(tmp)
 	{
 		ft_printf("nr: %d\n", tmp->content);
 		tmp = tmp->next;
 	}
-	// // printf("\ndisorder: %f", calc_disorder(&head));
+
+	rank_stack(&data.a);
+	// binary_radix(&data);
+	bucket_sort(&data);
+	// selection(&data);
+	// ft_printf("stacksize: %d\n", stack_size(&head));
+
+	ft_printf("\nSTACK A\n");
+	tmp = data.a;
+	while(tmp)
+	{
+		ft_printf("nr: %d\n", tmp->content);
+		tmp = tmp->next;
+	}
+
+	ft_printf("\nSTACK B\n");
+	tmp = data.b;
+	while(tmp)
+	{
+		ft_printf("nr: %d\n", tmp->content);
+		tmp = tmp->next;
+	}
+	printf("\ntotal_ops: %d", data.bench.total_ops);
 	return(0);
 }
 
