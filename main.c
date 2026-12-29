@@ -1,60 +1,69 @@
-#include "online_libft/include/libft.h"
-#include <stdio.h>
+#include "push_swap.h"
 
-int ft_isspace(char c)
+int main()
 {
-    if(c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\v' || c == '\f' )
-        return(1);
-    return(0);
+	int nums[] = {5, 4, 9, 7, 23, 1, 15, 42, 8, 30, 2, 17, 11, 56, 3, 28, 41};
+	int i = 0;
+	t_stack *head = NULL;
+	t_stack *stack_b = NULL;
+	t_stack *node;
+	while (i < 17)
+	{
+		node = newnode(nums[i]);
+		if (!node)
+			return (1);
+		if (!head)
+			head = node;
+		else
+			add_to_stackback(&head, node);
+		i++;
+	}
+	t_data data;
+	ft_bzero(&data, sizeof(data));
+	data.a = head;
+	data.b = stack_b;
+
+
+	ft_printf("STACK A\n");
+	t_stack *tmp;
+	tmp = data.a;
+	while(tmp)
+	{
+		ft_printf("nr: %d\n", tmp->content);
+		tmp = tmp->next;
+	}
+	ft_printf("\nSTACK B\n");
+	tmp = data.b;
+	while(tmp)
+	{
+		ft_printf("nr: %d\n", tmp->content);
+		tmp = tmp->next;
+	}
+
+	rank_stack(&data.a);
+	// binary_radix(&data);
+	binary_radix(&data);
+	// selection(&data);
+	// ft_printf("stacksize: %d\n", stack_size(&head));
+
+	ft_printf("\nSTACK A\n");
+	tmp = data.a;
+	while(tmp)
+	{
+		ft_printf("nr: %d\n", tmp->content);
+		tmp = tmp->next;
+	}
+	ft_printf("\nSTACK B\n");
+	tmp = data.b;
+	while(tmp)
+	{
+		ft_printf("nr: %d\n", tmp->content);
+		tmp = tmp->next;
+	}
+	ft_printf("\ntotal_ops: %d", data.bench.total_ops);
+	
+	
+	return(0);
 }
 
-
-
-int main(int argc, char **argv)
-{
-    if (argc < 2)
-        return(ERROR);
-    args_to_lst(argc, argv);
-    
-    int i = 0;
-    while(str[i])
-    {
-        if(str[i] == '+' || str[i] == '-')
-        {
-            i++;
-            if(!ft_isdigit(str[i]))
-                return(ERROR);
-            else
-                i++;
-        }
-        if(!ft_isgit(str[i]) && !ft_isspace(str[i]))
-            return(ERROR);
-        i++;
-    }
-    return(0);
-}
-
-
-
-// int main()
-// {
-//     // char str[] = "blabla";
-//     // int size = ft_strlen(str);
-//     // printf("%d", size);
-//     char **strstr; 
-//     strstr = ft_split("1 2 3 4 5", ' ');
-//     int i = 0;
-//     while(strstr[i])
-//     {
-//         printf("%s\n", strstr[i]);
-//         i++;
-//     }
-//     return(0);
-// }
-
-
-
-arguments that are not integers, integers outside the
-valid range, or duplicate values.
-
-// cc -Wall -Wextra -Werror
+// https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a
