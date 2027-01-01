@@ -1,6 +1,6 @@
 NAME = push_swap
 CC = cc 
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra -Iincludes
 SRC = push_swap_folder/operations/sa.c push_swap_folder/operations/sb.c push_swap_folder/operations/ss.c push_swap_folder/operations/pa.c \
 push_swap_folder/operations/pb.c push_swap_folder/operations/ra.c push_swap_folder/operations/rb.c push_swap_folder/operations/rr.c \
 push_swap_folder/operations/rra.c push_swap_folder/operations/rrb.c push_swap_folder/operations/rrr.c push_swap_folder/stacks.c push_swap_folder/disorder.c \
@@ -24,7 +24,8 @@ $(NAME): $(OBJ)
 
 $(OBJ_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@${MAKE} -C ./libft
+	$(CC) $(CFLAGS) -c $< ./libft/libft.a -o $@
 
 clean:
 	rm -rf $(OBJ_DIR)

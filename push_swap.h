@@ -6,6 +6,9 @@
 #include "libft/libft.h"
 #include "ft_printf/ft_printf.h"
 
+int	*parse(char **arguments);
+char	*argv_join(char **arguments);
+
 typedef struct s_stack
 {
 	int				content;
